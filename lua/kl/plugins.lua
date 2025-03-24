@@ -59,6 +59,17 @@ require("lazy").setup({
     },
     "neovide/neovide",
 
+    {
+        "3rd/image.nvim",
+        opts = {
+            integrations = {
+                markdown = {
+                    filetypes = { "markdown" },
+                },
+            },
+        },
+    },
+
     -- Treesitter
     {
         "nvim-treesitter/nvim-treesitter",
@@ -352,4 +363,10 @@ require("lazy").setup({
             -- debug = true,
         },
     },
+    {
+        dir = "~/code/lua/typst-math-nvim",
+        opts = {
+            -- debug = true,
+        },
+    }
 })
