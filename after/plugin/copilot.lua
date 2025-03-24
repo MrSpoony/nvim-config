@@ -14,6 +14,7 @@ vim.defer_fn(function()
 		},
 		filetypes = {
 			go = true,
+            yaml = true,
 		},
 	})
 end, 100)

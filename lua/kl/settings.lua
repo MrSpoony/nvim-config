@@ -32,6 +32,8 @@ o.incsearch = true
 o.ignorecase = false
 o.path:append("**")
 
+o.conceallevel = 1
+
 o.hidden = true
 o.showmatch = true
 o.autoread = true
@@ -100,7 +102,7 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 		for _, res in pairs(result or {}) do
 			for _, r in pairs(res.result or {}) do
 				if (r.title == "Organize Imports" or r.title:find("Add import:")) and r.edit then
-					vim.lsp.util.apply_workspace_edit(r.edit, "UTF-8")
+					vim.lsp.util.apply_workspace_edit(r.edit, "utf-8")
 				end
 			end
 		end
