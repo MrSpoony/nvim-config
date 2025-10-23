@@ -27,6 +27,16 @@ Nnoremap("<m-CR>", vim.lsp.buf.code_action, opts)
 Nnoremap("<a-CR>", vim.lsp.buf.code_action, opts)
 Nnoremap("<leader>fo", format, opts)
 
+-- üäö ¨
+-- ÜÄÖ ¨
+Imap("<M-u>", "¨")
+Imap("<M-u>a", "ä")
+Imap("<M-u>u", "ü")
+Imap("<M-u>o", "ö")
+Imap("<M-u>A", "Ä")
+Imap("<M-u>U", "Ü")
+Imap("<M-u>O", "Ö")
+
 -- don't add curly brace jumps to my jump list
 Nnoremap("}", '<cmd>execute "keepjumps norm! " . v:count1 . "}"<CR>', { silent = true })
 Nnoremap("{", '<cmd>execute "keepjumps norm! " . v:count1 . "{"<CR>', { silent = true })

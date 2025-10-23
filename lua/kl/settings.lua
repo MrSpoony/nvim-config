@@ -32,8 +32,6 @@ o.incsearch = true
 o.ignorecase = false
 o.path:append("**")
 
-o.conceallevel = 1
-
 o.hidden = true
 o.showmatch = true
 o.autoread = true
@@ -43,7 +41,7 @@ o.backup = false
 o.history = 10000
 o.undofile = true
 
-o.scrolloff = 8
+o.scrolloff = 3
 o.cursorline = true
 if vim.env.IS_ONLINE == "1" then
 	o.cursorcolumn = true
@@ -83,17 +81,34 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
 		if o.ft._value == "go" then
 			o.colorcolumn = "99"
 			return
+		elseif o.ft._value == "typst" then
+			o.colorcolumn = "99"
+			return
 		end
 		o.colorcolumn = "80"
 	end,
 })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = { "*.java", "*.rs", "*.cpp", "*.c", "*.py", "*.gleam" },
+	pattern = {
+		"*.java",
+		"*.rs",
+		"*.cpp",
+		"*.c",
+		"*.py",
+		"*.typ",
+		"*.gleam",
+		"*.js",
+		"*.ts",
+		"*.tsx",
+		"*.jsx",
+		"*.lua",
+	},
 	callback = function()
-        format()
+		format()
 	end,
 })
+
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 	pattern = "*.go",
 	callback = function()
@@ -107,7 +122,14 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
 			end
 		end
 
-        format()
+		format()
+	end,
+})
+
+vim.api.nvim_create_autocmd("BufEnter", {
+	pattern = "*.typ",
+	callback = function()
+		vim.bo.fileencoding = "utf-8"
 	end,
 })
 
